@@ -350,8 +350,8 @@ foreach k of numlist `agesurv'/`AGE2' {
     foreach j of numlist `AGE1'/`AGE2' {
 * Note: uses integer NRA rather than FRA_surv as the early-claiming threshold.
 * This is consistent with the integer claiming-age assumption throughout
-        replace surv_SSWBEN`k'`j' = max(SSWBEN`j'[_n-1],0.825*PIA`j'[_n-1]) * (1 - max(0, (NRA - `k') * 12) * SBR) if rstat == 2 & Y1[_n] == Y1[_n-1]
-        replace surv_SSWBEN`k'`j' = max(SSWBEN`j'[_n+1],0.825*PIA`j'[_n+1]) * (1 - max(0, (NRA - `k') * 12) * SBR) if rstat == 1 & Y1[_n] == Y1[_n+1]
+        replace surv_SSWBEN`k'`j' = max(SSWBEN`j'[_n-1],0.825*PIA`j'[_n-1]*12) * (1 - max(0, (NRA - `k') * 12) * SBR) if rstat == 2 & Y1[_n] == Y1[_n-1]
+        replace surv_SSWBEN`k'`j' = max(SSWBEN`j'[_n+1],0.825*PIA`j'[_n+1]*12) * (1 - max(0, (NRA - `k') * 12) * SBR) if rstat == 1 & Y1[_n] == Y1[_n+1]
 
 	}	
 
